@@ -21,8 +21,6 @@ export interface WebpackLoadersOptions {
   typescript?: boolean;
 }
 
-const defaultCoreJS = 3;
-
 const defaultLoadersDefine = (options: WebpackLoadersOptions): Array<unknown> => [
   "transform-define",
   {
@@ -32,15 +30,10 @@ const defaultLoadersDefine = (options: WebpackLoadersOptions): Array<unknown> =>
   },
 ];
 
-const defaultLoadersPresetEnv = (options: WebpackLoadersOptions): Array<unknown> => [
+const defaultLoadersPresetEnv = (): Array<unknown> => [
   "@babel/preset-env",
   {
-    corejs: options.babel?.corejs ?? defaultCoreJS,
     modules: false,
-    targets:
-      options.babel?.targets ??
-      "> 2% and not dead, last 2 safari version, last 2 firefox version, last 2 chrome version, last 2 edge version, Firefox ESR",
-    useBuiltIns: "usage",
   },
 ];
 
@@ -66,13 +59,20 @@ export const webpackLoadersDefault = (
         options: {
           cacheDirectory: true,
           plugins: [
+            [
+              "polyfill-corejs3",
+              {
+                "method": "usage-global",
+                "version": "3.51.0",
+              },
+            ],
             defaultLoadersDefine(options),
             ...(options.babel?.plugins ?? [
-              "@babel/plugin-syntax-import-attributes",
               "@babel/plugin-transform-runtime",
             ]),
           ],
-          presets: [defaultLoadersPresetEnv(options), defaultLoadersReact(options)],
+          presets: [defaultLoadersPresetEnv(), defaultLoadersReact(options)],
+          targets: "defaults",
         },
       },
     },
