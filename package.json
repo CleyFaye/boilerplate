@@ -1,6 +1,6 @@
 {
   "name": "@cley_faye/boilerplate",
-  "version": "v4.2.3",
+  "version": "v4.2.3-dev",
   "description": "Boilerplate code generator for generic projects",
   "repository": {
     "type": "git",
