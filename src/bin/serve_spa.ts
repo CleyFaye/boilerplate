@@ -121,6 +121,8 @@ process.on("SIGTERM", () => {
   signalHandler("SIGTERM");
 });
 
-server = app.listen(getPort(), () => {
+server = app.listen(getPort(), (error) => {
+  if (error) throw error;
   console.log(`Server listening on port ${port}`);
+  if (process.send) process.send("ready");
 });
